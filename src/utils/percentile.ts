@@ -22,6 +22,21 @@ function getTopReactionCount(stats: NostrYearsEventContent): number {
 }
 
 /**
+ * Keep only results aggregated over the same period and the same relays
+ */
+export function filterComparableStats(
+  target: Pick<NostrYearsEventContent, 'relays' | 'period'>,
+  allStats: NostrYearsEventContent[]
+): NostrYearsEventContent[] {
+  return allStats.filter(s =>
+    s.period?.since === target.period.since &&
+    s.period?.until === target.period.until &&
+    s.relays?.length === target.relays.length &&
+    s.relays.every(r => target.relays.includes(r))
+  );
+}
+
+/**
  * Calculate percentiles for all stats
  */
 export function calculateAllPercentiles(

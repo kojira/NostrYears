@@ -23,7 +23,7 @@ import { MonthlyActivityChart } from './MonthlyActivityChart';
 import { HourlyActivityChart } from './HourlyActivityChart';
 import type { NostrYearsStats, PercentileData } from '../types/nostr';
 import { hasNip07, getPubkeyFromNip07, publishNostrYearsStats, fetchAllNostrYearsEvents, createEventContent } from '../services/nostrPublisher';
-import { calculateAllPercentiles } from '../utils/percentile';
+import { calculateAllPercentiles, filterComparableStats } from '../utils/percentile';
 
 const APP_URL = 'https://kojira.github.io/NostrYears/';
 
@@ -63,17 +63,13 @@ export function YearSummary({ stats, onReset, isFromCache, onRefresh }: YearSumm
     const loadPercentiles = async () => {
       const allStats = await fetchAllNostrYearsEvents(stats.relays);
       
-      const sameRelayStats = allStats.filter(s => 
-        s.relays && 
-        s.relays.length === stats.relays.length &&
-        s.relays.every(r => stats.relays.includes(r))
-      );
+      const comparableStats = filterComparableStats(stats, allStats);
       
-      setPercentileCount(sameRelayStats.length);
+      setPercentileCount(comparableStats.length);
       
-      if (sameRelayStats.length > 0) {
+      if (comparableStats.length > 0) {
         const myContent = createEventContent(stats);
-        const calculated = calculateAllPercentiles(myContent, sameRelayStats);
+        const calculated = calculateAllPercentiles(myContent, comparableStats);
         setPercentiles(calculated);
       }
     };
@@ -151,16 +147,12 @@ export function YearSummary({ stats, onReset, isFromCache, onRefresh }: YearSumm
       });
       
       const allStats = await fetchAllNostrYearsEvents(stats.relays);
-      const sameRelayStats = allStats.filter(s => 
-        s.relays && 
-        s.relays.length === stats.relays.length &&
-        s.relays.every(r => stats.relays.includes(r))
-      );
-      setPercentileCount(sameRelayStats.length);
+      const comparableStats = filterComparableStats(stats, allStats);
+      setPercentileCount(comparableStats.length);
       
-      if (sameRelayStats.length > 0) {
+      if (comparableStats.length > 0) {
         const myContent = createEventContent(stats);
-        const calculated = calculateAllPercentiles(myContent, sameRelayStats);
+        const calculated = calculateAllPercentiles(myContent, comparableStats);
         setPercentiles(calculated);
       }
     } else {
