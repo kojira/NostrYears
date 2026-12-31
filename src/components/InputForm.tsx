@@ -34,9 +34,9 @@ interface InputFormProps {
   progress: FetchProgress | null;
 }
 
-// Default period: 2025/1/1 0:00:00 JST to 2025/12/1 0:00:00 JST
-const DEFAULT_SINCE = '2025-01-01';
-const DEFAULT_UNTIL = '2025-12-01';
+// Default period: 2026/1/1 0:00:00 JST to 2026/12/31 23:59:59 JST
+const DEFAULT_SINCE = '2026-01-01';
+const DEFAULT_UNTIL = '2026-12-31';
 
 export function InputForm({ onSubmit, onLoadCachedResult, isLoading, progress }: InputFormProps) {
   const [npubInput, setNpubInput] = useState('');

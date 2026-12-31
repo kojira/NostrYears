@@ -40,10 +40,10 @@ function getHourJST(timestamp: number): number {
 // Default relays
 export const DEFAULT_RELAYS = ['wss://r.kojira.io', 'wss://yabu.me'];
 
-// Default time range: 2025/1/1 0:00:00 JST to 2025/12/1 0:00:00 JST
+// Default time range: 2026/1/1 0:00:00 JST to 2026/12/31 23:59:59 JST
 // JST = UTC + 9 hours
-export const DEFAULT_PERIOD_SINCE = Math.floor(new Date('2024-12-31T15:00:00Z').getTime() / 1000);
-export const DEFAULT_PERIOD_UNTIL = Math.floor(new Date('2025-11-30T15:00:00Z').getTime() / 1000);
+export const DEFAULT_PERIOD_SINCE = Math.floor(new Date('2025-12-31T15:00:00Z').getTime() / 1000);
+export const DEFAULT_PERIOD_UNTIL = Math.floor(new Date('2026-12-31T14:59:59Z').getTime() / 1000);
 
 let fetcher: NostrFetcher | null = null;
 

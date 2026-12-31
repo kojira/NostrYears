@@ -25,6 +25,8 @@ import type { NostrYearsStats, PercentileData } from '../types/nostr';
 import { hasNip07, getPubkeyFromNip07, publishNostrYearsStats, fetchAllNostrYearsEvents, createEventContent } from '../services/nostrPublisher';
 import { calculateAllPercentiles } from '../utils/percentile';
 
+const APP_URL = 'https://kojira.github.io/NostrYears/';
+
 interface YearSummaryProps {
   stats: NostrYearsStats;
   onReset: () => void;
@@ -130,7 +132,7 @@ export function YearSummary({ stats, onReset, isFromCache, onRefresh }: YearSumm
       lines.push(``, `Top reactions: ${stats.topReactionEmojis.map(e => `${e.emoji}(${e.count})`).join(' ')}`);
     }
 
-    lines.push(``, `#nostryears`);
+    lines.push(``, APP_URL, `#nostryears`);
 
     return lines.join('\n');
   }, [stats, periodString]);
